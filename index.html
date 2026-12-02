@@ -7,7 +7,122 @@
     <title>books-catalogue</title>
   </head>
   <body>
-    <div id="app"></div>
+    <!-- Header section -->
+    <header class="header">
+      <div class="container header-content">
+        <a href="./" class="brand">
+          <div class="brand-icon">
+            <img src="#" alt="" />
+          </div>
+
+          <div class="brand-text">
+            <span class="brand-name">The Library</span>
+            <span class="brand-description">
+              Discover your next favorite book
+            </span>
+          </div>
+        </a>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+        >
+          <img src="#" alt="" />
+        </button>
+      </div>
+    </header>
+
+    <!-- Main section -->
+    <main class="container">
+      <!-- Search section -->
+      <section class="hero">
+        <h1>Discover Your Next Great Read</h1>
+
+        <p>
+          Search millions of books, build your personal library, and never lose
+          track of what to read next.
+        </p>
+
+        <form id="search-form" class="search-form">
+          <div class="search-input-wrapper">
+            <img src="#" alt="" />
+
+            <input
+              type="search"
+              id="search-input"
+              placeholder="search..."
+              aria-label="Search books"
+              autocomplete="off"
+            />
+          </div>
+
+          <button type="submit" class="search-button">Search</button>
+        </form>
+      </section>
+
+      <!-- Catalogue layout section -->
+      <div class="catalogue-layout">
+        <!-- Search results -->
+        <section class="results-section">
+          <div class="results-header">
+            <div>
+              <h2>Search results</h2>
+              <p id="results-count"></p>
+            </div>
+
+            <select id="author-filter" aria-label="Filter by author">
+              <option value="">All authors</option>
+            </select>
+          </div>
+
+          <div
+            id="status-message"
+            class="status-message"
+            role="status"
+          >
+            Search for a book to get started.
+          </div>
+
+          <div id="books-grid" class="books-grid"></div>
+        </section>
+
+        <!-- Favorites sidebar -->
+        <aside class="favorites-section">
+          <div class="favorites-header">
+            <img src="#" alt="" />
+
+            <div>
+              <h2>Favorites</h2>
+              <p id="favorites-count">0 books saved</p>
+            </div>
+          </div>
+
+          <div id="favorites-list" class="favorites-list"></div>
+
+          <div id="favorites-empty" class="favorites-empty">
+            <img src="#" alt="" />
+            <p>No favorites yet</p>
+            <span>Your favorite books will appear here.</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer section-->
+    <footer class="footer">
+      <p>
+        Powered by
+        <a
+          href="https://openlibrary.org/"
+          target="_blank"
+        >
+          Open Library
+        </a>
+      </p>
+    </footer>
+
     <script type="module" src="/src/main.js"></script>
   </body>
 </html>
