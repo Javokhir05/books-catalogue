@@ -581,3 +581,17 @@ main {
         grid-template-columns: repeat(2, minmax(0, 1fr));
     }
 }
+
+.favorite-button.active {
+    background: #ffe4e7;
+}
+
+.favorite-button.active img {
+    filter: invert(38%) sepia(75%) saturate(1800%)
+            hue-rotate(320deg);
+}
+
+.remove-favorite:hover {
+    background: #ffe4e7;
+    border-radius: 6px;
+}
