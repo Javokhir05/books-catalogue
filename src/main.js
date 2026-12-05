@@ -21,6 +21,7 @@ const booksGrid = document.querySelector('#books-grid');
 const favoritesList = document.querySelector('#favorites-list');
 const favoritesCount = document.querySelector('#favorites-count');
 const favoritesEmpty = document.querySelector('#favorites-empty');
+const authorFilter = document.querySelector('#author-filter');
 
 let currentBooks = [];
 let requestId = 0;
@@ -50,6 +51,7 @@ searchForm.addEventListener('submit', async (event) => {
     booksGrid.replaceChildren();
     resultsCount.textContent = '';
     currentBooks = [];
+    populateAuthorFilter([]);
 
     if (!query) {
         showStatus(
@@ -73,6 +75,7 @@ searchForm.addEventListener('submit', async (event) => {
         if (currentRequest !== requestId) return;
 
         currentBooks = books;
+        populateAuthorFilter(currentBooks);
 
         if (books.length === 0) {
             showStatus(
@@ -102,6 +105,49 @@ searchForm.addEventListener('submit', async (event) => {
         );
     }
 });
+
+
+function populateAuthorFilter(books) {
+    authorFilter.replaceChildren();
+
+    const defaultOption = document.createElement('option');
+    defaultOption.value = '';
+    defaultOption.textContent = 'All authors';
+
+    authorFilter.appendChild(defaultOption);
+
+    const authors = [
+        ...new Set(books.flatMap(book => book.authors))
+    ].sort((a, b) => a.localeCompare(b));
+
+    authors.forEach(author => {
+        const option = document.createElement('option');
+
+        option.value = author;
+        option.textContent = author;
+
+        authorFilter.appendChild(option);
+    });
+
+    authorFilter.disabled = authors.length === 0;
+}
+
+
+authorFilter.addEventListener('change', () => {
+    const selectedAuthor = authorFilter.value;
+
+    const filteredBooks = selectedAuthor
+        ? currentBooks.filter(book =>
+            book.authors.includes(selectedAuthor)
+        )
+        : currentBooks;
+
+    resultsCount.textContent =
+        `${filteredBooks.length} books found`;
+
+    renderBooks(filteredBooks);
+});
+
 
 
 
@@ -185,3 +231,4 @@ function renderFavorites() {
 }
 
 renderFavorites();
+populateAuthorFilter([]);

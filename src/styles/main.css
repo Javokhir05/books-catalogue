@@ -636,3 +636,16 @@ main {
         animation: none;
     }
 }
+
+#author-filter:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+}
+
+#author-filter:not(:disabled):hover {
+    border-color: var(--primary);
+}
+
+#author-filter {
+    text-overflow: ellipsis;
+}
