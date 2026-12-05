@@ -8,11 +8,14 @@ import {
     removeFavorite,
     isFavorite
 } from './components/favorites.js';
+import {
+    showStatus,
+    clearStatus
+} from './components/status.js';
 
 
 const searchForm = document.querySelector('#search-form');
 const searchInput = document.querySelector('#search-input');
-const statusMessage = document.querySelector('#status-message');
 const resultsCount = document.querySelector('#results-count');
 const booksGrid = document.querySelector('#books-grid');
 const favoritesList = document.querySelector('#favorites-list');
@@ -37,6 +40,7 @@ function renderBooks(books) {
 }
 
 // Search for books
+
 searchForm.addEventListener('submit', async (event) => {
     event.preventDefault();
 
@@ -48,13 +52,19 @@ searchForm.addEventListener('submit', async (event) => {
     currentBooks = [];
 
     if (!query) {
-        statusMessage.textContent = 'Please enter a search term.';
-        statusMessage.classList.add('error');
+        showStatus(
+            'empty',
+            'Enter a search term',
+            'Search by book title, author or keyword.'
+        );
         return;
     }
 
-    statusMessage.classList.remove('error');
-    statusMessage.textContent = 'Searching for books...';
+    showStatus(
+        'loading',
+        'Searching for books...',
+        'Please wait a moment.'
+    );
 
     try {
         const books = await searchBooks(query);
@@ -65,12 +75,18 @@ searchForm.addEventListener('submit', async (event) => {
         currentBooks = books;
 
         if (books.length === 0) {
-            statusMessage.textContent = 'No books found.';
+            showStatus(
+                'empty',
+                'No books found',
+                'Try a different title, author or keyword.'
+            );
             return;
         }
 
-        statusMessage.textContent = '';
-        resultsCount.textContent = `${books.length} books found`;
+        clearStatus();
+
+        resultsCount.textContent =
+            `${books.length} books found`;
 
         renderBooks(currentBooks);
 
@@ -79,12 +95,14 @@ searchForm.addEventListener('submit', async (event) => {
 
         console.error(error);
 
-        statusMessage.textContent =
-            'Unable to load books. Please try again.';
-
-        statusMessage.classList.add('error');
+        showStatus(
+            'error',
+            'Unable to load books',
+            'Please check your connection or try again later.'
+        );
     }
 });
+
 
 
 function handleFavoriteToggle(book) {
