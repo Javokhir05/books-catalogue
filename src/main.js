@@ -13,6 +13,7 @@ import {
     clearStatus
 } from './components/status.js';
 import { initTheme } from './theme.js';
+import { debounce } from './utils/debounce.js';
 
 const searchForm = document.querySelector('#search-form');
 const searchInput = document.querySelector('#search-input');
@@ -42,15 +43,15 @@ function renderBooks(books) {
 
 // Search for books
 
-searchForm.addEventListener('submit', async (event) => {
-    event.preventDefault();
 
+async function performSearch() {
     const query = searchInput.value.trim();
     const currentRequest = ++requestId;
 
     booksGrid.replaceChildren();
     resultsCount.textContent = '';
     currentBooks = [];
+
     populateAuthorFilter([]);
 
     if (!query) {
@@ -71,10 +72,10 @@ searchForm.addEventListener('submit', async (event) => {
     try {
         const books = await searchBooks(query);
 
-        // Ignore outdated search responses
         if (currentRequest !== requestId) return;
 
         currentBooks = books;
+
         populateAuthorFilter(currentBooks);
 
         if (books.length === 0) {
@@ -104,7 +105,32 @@ searchForm.addEventListener('submit', async (event) => {
             'Please check your connection or try again later.'
         );
     }
+}
+
+
+
+const debouncedSearch = debounce(performSearch, 500);
+
+searchInput.addEventListener('input', () => {
+    // Invalidate previous search responses
+    requestId++;
+
+    if (!searchInput.value.trim()) {
+        debouncedSearch.cancel();
+        performSearch();
+        return;
+    }
+
+    debouncedSearch();
 });
+
+searchForm.addEventListener('submit', (event) => {
+    event.preventDefault();
+
+    debouncedSearch.cancel();
+    performSearch();
+});
+
 
 
 function populateAuthorFilter(books) {
