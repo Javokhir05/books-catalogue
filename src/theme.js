@@ -18,8 +18,8 @@ export function initTheme() {
         const icon = themeToggle.querySelector('img');
 
         icon.src = isDark
-            ? './assets/icons/sun.svg'
-            : './assets/icons/moon.svg';
+            ? 'src/assets/icons/moon.svg'
+            : 'src//assets/icons/sun.svg';
 
         icon.alt = '';
 
