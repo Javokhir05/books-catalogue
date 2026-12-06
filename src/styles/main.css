@@ -13,6 +13,23 @@
     --radius: 12px;
 }
 
+/* Toggle button */
+
+/* Dark theme */
+
+[data-theme="dark"] {
+    --bg: #151a17;
+    --surface: #222b25;
+    --primary: #8fc5a6;
+    --text: #edf1ee;
+    --muted: #a4b2a8;
+    --border: #37443b;
+    --danger: #ff7585;
+
+    color-scheme: dark;
+}
+
+
 /* Common global styles */
 
 * {
@@ -648,4 +665,41 @@ main {
 
 #author-filter {
     text-overflow: ellipsis;
+}
+
+/* Transitions for theme changes */
+
+body,
+.book-card,
+.favorite-item,
+input,
+select,
+button {
+    transition:
+        background-color 0.2s ease,
+        color 0.2s ease,
+        border-color 0.2s ease;
+}
+
+[data-theme="dark"] .theme-toggle img {
+    filter: brightness(0) invert(1);
+}
+
+[data-theme="dark"] .favorite-button.active {
+    background: #49282e;
+}
+
+[data-theme="dark"] .remove-favorite:hover {
+    background: #49282e;
+}
+
+@media (prefers-reduced-motion: reduce) {
+    body,
+    .book-card,
+    .favorite-item,
+    input,
+    select,
+    button {
+        transition: none;
+    }
 }

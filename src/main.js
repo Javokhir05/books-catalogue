@@ -12,7 +12,7 @@ import {
     showStatus,
     clearStatus
 } from './components/status.js';
-
+import { initTheme } from './theme.js';
 
 const searchForm = document.querySelector('#search-form');
 const searchInput = document.querySelector('#search-input');
@@ -232,3 +232,4 @@ function renderFavorites() {
 
 renderFavorites();
 populateAuthorFilter([]);
+initTheme();
