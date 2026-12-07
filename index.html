@@ -1,0 +1,129 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="./assets/book-DsEaza00.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>books-catalogue</title>
+    <script type="module" crossorigin src="./assets/index-BLCQ1Wug.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-DOhEpsIS.css">
+  </head>
+  <body>
+    <!-- Header section -->
+    <header class="header">
+      <div class="container header-content">
+        <a href="./" class="brand">
+          <div class="brand-icon">
+            <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='utf-8'?%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20fill='%23000000'%20width='800px'%20height='800px'%20viewBox='0%200%20256%20256'%20id='Flat'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M224,52H160a36.02912,36.02912,0,0,0-32,19.53955A36.02912,36.02912,0,0,0,96,52H32A12.01343,12.01343,0,0,0,20,64V192a12.01343,12.01343,0,0,0,12,12H96a28.03146,28.03146,0,0,1,28,28,4,4,0,0,0,8,0,28.03146,28.03146,0,0,1,28-28h64a12.01343,12.01343,0,0,0,12-12V64A12.01343,12.01343,0,0,0,224,52ZM96,196H32a4.00427,4.00427,0,0,1-4-4V64a4.00427,4.00427,0,0,1,4-4H96a28.03146,28.03146,0,0,1,28,28V209.39648A35.949,35.949,0,0,0,96,196Zm132-4a4.00427,4.00427,0,0,1-4,4H160a35.94218,35.94218,0,0,0-28,13.40747V88a28.03146,28.03146,0,0,1,28-28h64a4.00427,4.00427,0,0,1,4,4Z'/%3e%3c/svg%3e" alt="book-icon" />
+          </div>
+
+          <div class="brand-text">
+            <span class="brand-name">The Library</span>
+            <span class="brand-description">
+              Discover your next favorite book
+            </span>
+          </div>
+        </a>
+
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle color theme"
+        >
+          <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='iso-8859-1'?%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20height='800px'%20width='800px'%20version='1.1'%20id='Capa_1'%20xmlns='http://www.w3.org/2000/svg'%20xmlns:xlink='http://www.w3.org/1999/xlink'%20viewBox='0%200%2047.539%2047.539'%20xml:space='preserve'%3e%3cg%3e%3cg%3e%3cpath%20style='fill:%23010002;'%20d='M24.997,47.511C11.214,47.511,0,36.298,0,22.515C0,12.969,5.314,4.392,13.869,0.132%20c0.385-0.191,0.848-0.117,1.151,0.186s0.381,0.766,0.192,1.15C13.651,4.64,12.86,8.05,12.86,11.601%20c0,12.681,10.316,22.997,22.997,22.997c3.59,0,7.033-0.809,10.236-2.403c0.386-0.191,0.848-0.117,1.151,0.186%20c0.304,0.303,0.381,0.766,0.192,1.15C43.196,42.153,34.597,47.511,24.997,47.511z%20M12.248,3.372C5.862,7.608,2,14.709,2,22.515%20c0,12.68,10.316,22.996,22.997,22.996c7.854,0,14.981-3.898,19.207-10.343c-2.668,0.95-5.464,1.43-8.346,1.43%20c-13.783,0-24.997-11.214-24.997-24.997C10.861,8.761,11.327,6.005,12.248,3.372z'/%3e%3c/g%3e%3c/g%3e%3c/svg%3e" alt="toggle icons" />
+        </button>
+      </div>
+    </header>
+
+    <!-- Main section -->
+    <main class="container">
+      <!-- Search section -->
+      <section class="hero">
+        <h1>Discover Your Next Great Read</h1>
+
+        <p>
+          Search millions of books, build your personal library, and never lose
+          track of what to read next.
+        </p>
+
+        <form id="search-form" class="search-form">
+          <div class="search-input-wrapper">
+            <img src="data:image/png;base64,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" alt="search-icon" />
+
+            <input
+              type="search"
+              id="search-input"
+              placeholder="search..."
+              aria-label="Search books"
+              autocomplete="off"
+            />
+          </div>
+
+          <button type="submit" class="search-button">Search</button>
+        </form>
+      </section>
+
+      <!-- Catalogue layout section -->
+      <div class="catalogue-layout">
+        <!-- Search results -->
+        <section class="results-section">
+          <div class="results-header">
+            <div>
+              <h2>Search results</h2>
+              <p id="results-count"></p>
+            </div>
+
+            <select id="author-filter" aria-label="Filter by author">
+              <option value="">All authors</option>
+            </select>
+          </div>
+
+          <div
+            id="status-message"
+            class="status-message"
+            role="status"
+          >
+            Search for a book to get started.
+          </div>
+
+          <div id="books-grid" class="books-grid"></div>
+        </section>
+
+        <!-- Favorites sidebar -->
+        <aside class="favorites-section">
+          <div class="favorites-header">
+            <img src="./assets/heart-CIFrSROV.png" alt="heart-icon" />
+
+            <div>
+              <h2>Favorites</h2>
+              <p id="favorites-count">0 books saved</p>
+            </div>
+          </div>
+
+          <div id="favorites-list" class="favorites-list"></div>
+
+          <div id="favorites-empty" class="favorites-empty">
+            <img src="data:image/svg+xml,%3c?xml%20version='1.0'%20encoding='utf-8'?%3e%3c!--%20Uploaded%20to:%20SVG%20Repo,%20www.svgrepo.com,%20Generator:%20SVG%20Repo%20Mixer%20Tools%20--%3e%3csvg%20fill='%23000000'%20width='800px'%20height='800px'%20viewBox='0%200%20256%20256'%20id='Flat'%20xmlns='http://www.w3.org/2000/svg'%3e%3cpath%20d='M224,52H160a36.02912,36.02912,0,0,0-32,19.53955A36.02912,36.02912,0,0,0,96,52H32A12.01343,12.01343,0,0,0,20,64V192a12.01343,12.01343,0,0,0,12,12H96a28.03146,28.03146,0,0,1,28,28,4,4,0,0,0,8,0,28.03146,28.03146,0,0,1,28-28h64a12.01343,12.01343,0,0,0,12-12V64A12.01343,12.01343,0,0,0,224,52ZM96,196H32a4.00427,4.00427,0,0,1-4-4V64a4.00427,4.00427,0,0,1,4-4H96a28.03146,28.03146,0,0,1,28,28V209.39648A35.949,35.949,0,0,0,96,196Zm132-4a4.00427,4.00427,0,0,1-4,4H160a35.94218,35.94218,0,0,0-28,13.40747V88a28.03146,28.03146,0,0,1,28-28h64a4.00427,4.00427,0,0,1,4,4Z'/%3e%3c/svg%3e" alt="book-icon" />
+            <p>No favorites yet</p>
+            <span>Your favorite books will appear here.</span>
+          </div>
+        </aside>
+      </div>
+    </main>
+
+    <!-- Footer section-->
+    <footer class="footer">
+      <p>
+        Powered by
+        <a
+          href="https://openlibrary.org/"
+          target="_blank"
+        >
+          Open Library
+        </a>
+      </p>
+    </footer>
+
+  </body>
+</html>
