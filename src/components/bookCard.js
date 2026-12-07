@@ -1,4 +1,5 @@
 import { isFavorite } from "./favorites.js";
+import favoriteIcon from '../assets/icons/heart.png';
 
 export function createBookCard(book, onFavoriteToggle) {
   const card = document.createElement("div");
@@ -51,7 +52,7 @@ export function createBookCard(book, onFavoriteToggle) {
 
   const heartIcon = document.createElement("img");
 
-  heartIcon.src = "./src/assets/icons/heart.png";
+  heartIcon.src = favoriteIcon;
   heartIcon.alt = "";
 
   favoriteButton.appendChild(heartIcon);
