@@ -6,6 +6,10 @@ the Open Library API. Users can explore books, filter
 results by author, save their favorite books and switch
 between light and dark themes.
 
+## Live demo
+
+[Open Books Catalogue](https://javokhir05.github.io/books-catalogue/)
+
 ## Task
 
 [Original assignment](https://drive.google.com/file/d/1swszcMU9rF_-zRJaA2VchPuU_d7yrAbs/view)
@@ -115,6 +119,7 @@ books-catalogue/
 ├── package-lock.json
 ├── package.json
 ├── .gitignore
+├── vite.config.js
 └── README.md
 ```
 

@@ -1,3 +1,6 @@
+import sunIcon from './assets/icons/sun.svg';
+import moonIcon from './assets/icons/moon.svg';
+
 
 const THEME_KEY = 'library-theme';
 
@@ -18,8 +21,8 @@ export function initTheme() {
         const icon = themeToggle.querySelector('img');
 
         icon.src = isDark
-            ? 'src/assets/icons/moon.svg'
-            : 'src//assets/icons/sun.svg';
+            ? moonIcon
+            : sunIcon;
 
         icon.alt = '';
 
